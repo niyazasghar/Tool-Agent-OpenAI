@@ -1,23 +1,18 @@
-# 📂 Project 6: Multi-Source RAG System
+# 07 - Tool-Calling Agent (Strict + Safe) — LangChain 1.x
 
-**A Universal Data Ingestion Pipeline capable of querying across PDFs, YouTube Videos, and Websites simultaneously.**
+This project is a **tool-calling AI agent** built with **LangChain 1.x** + **OpenAI** that can decide when to call tools and when not to.
 
-### 🚀 Concept
-This project solves the "Data Fragmentation" problem. Instead of searching separately through textbooks (PDFs), video tutorials (YouTube), and documentation (Web), this system normalizes all three formats into a single **Unified Vector Database**. It allows users to ask *one* question and receive an answer that synthesizes information from all sources with precise citations.
+It includes:
+- ✅ Web search tool (DuckDuckGo)
+- ✅ Calculator tool (multiply)
+- ✅ Weather tool (mock)
+- ✅ Messages-based agent loop (correct for LangChain 1.x)
+- ✅ `.env` support for API keys
 
-### ⚙️ Technical Architecture
-* **The Adapter Pattern:** Implements a smart routing function that detects input types (File vs. URL) and dispatches them to specialized extractors:
-    * `PyPDFLoader` for documents.
-    * `YoutubeLoader` for video transcripts.
-    * `WebBaseLoader` for HTML content.
-* **Data Normalization:** Converts heterogeneous inputs (timestamps, page numbers, URLs) into a standardized `Document` object format for consistent chunking and embedding.
-* **Source Attribution:** Preserves metadata lineage during the embedding process, enabling the LLM to cite specific sources (e.g., *"Found in the video at 05:30"*).
+> Important: Many tutorials online use `AgentExecutor`, `agent_scratchpad`, `ChatPromptTemplate`.  
+> Those are **old** patterns and will break on LangChain **1.x**.
 
-### 🛠️ Tech Stack
-* **LangChain:** Orchestration and Loading Adapters.
-* **ChromaDB:** Vector Storage (Multi-source collection).
-* **OpenAI API:** Embeddings (`text-embedding-3-small`) & Generation (`gpt-4o-mini`).
-* **YouTube Transcript API:** For extracting text from videos.
+---
 
-### 🧠 Key Learning Outcome
-Demonstrates mastery of **Production Data Pipelines**. It moves beyond simple "chat with PDF" scripts by decoupling the *Data Source* from the *Retrieval Logic*, a mandatory requirement for building scalable Enterprise AI platforms.
+## Project Structure
+
